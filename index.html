@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Navidad para ti 🎄</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #091510;
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* ESCENAS */
+
+.scene {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: none;
+  overflow: hidden;
+  animation: fadeIn 1.2s ease;
+}
+
+.scene.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* PRIMERA ESCENA */
+
+#scene1 {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background:
+    linear-gradient(#06110b66, #06110b99),
+    url("bosque.jpg") center/cover no-repeat;
+  padding: 35px 15px 45px;
+}
+
+.heading {
+  text-align: center;
+  z-index: 3;
+  margin-bottom: 15px;
+}
+
+.heading h1 {
+  font-size: clamp(27px, 6vw, 43px);
+  color: #ffe3a2;
+  text-shadow: 0 0 18px #ffca70;
+}
+
+.heading p {
+  margin-top: 12px;
+  color: #f4e5cf;
+  font-style: italic;
+}
+
+/* ÁRBOL */
+
+.tree-container {
+  position: relative;
+  width: min(95vw, 510px);
+  height: min(112vw, 590px);
+  min-height: 410px;
+  margin: 0 auto;
+}
+
+.tree-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+  filter: drop-shadow(0 0 22px #ffd68b55);
+}
+
+/* LUCES */
+
+.lights {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.bulb {
+  position: absolute;
+  width: var(--size, 8px);
+  height: var(--size, 8px);
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow:
+    0 0 5px 2px var(--color),
+    0 0 15px 4px var(--color);
+  animation: blink var(--speed, 1.5s) infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes blink {
+  from {
+    opacity: .35;
+    transform: scale(.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+.star {
+  position: absolute;
+  top: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 38px;
+  z-index: 3;
+  filter: drop-shadow(0 0 15px gold);
+  animation: star 2s infinite alternate;
+}
+
+@keyframes star {
+  to {
+    transform: translateX(-50%) scale(1.2);
+    filter: drop-shadow(0 0 25px gold);
+  }
+}
+
+/* BOTÓN */
+
+.main-button {
+  position: relative;
+  z-index: 5;
+  padding: 15px 32px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #a52d42, #641728);
+  border: 1px solid #f4d39b;
+  border-radius: 40px;
+  color: #fff3df;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  box-shadow: 0 0 20px #c78b5844;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.main-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 25px #f5cf8c;
+}
+
+/* SEGUNDA ESCENA */
+
+#scene2 {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 35px 18px;
+  background:
+    linear-gradient(#100b0a88, #100b0a99),
+    url("carta-fondo.jpg") center/cover no-repeat;
+}
+
+.letter {
+  width: min(100%, 430px);
+  padding: 38px 25px;
+  background: linear-gradient(145deg, #fff4df, #ead5b1);
+  color: #563326;
+  border: 3px double #c49a60;
+  border-radius: 7px;
+  text-align: center;
+  box-shadow: 0 10px 45px #0009;
+  position: relative;
+  animation: letterIn 1.2s ease;
+}
+
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.letter .decoration {
+  font-size: 29px;
+  margin-bottom: 15px;
+}
+
+.letter h2 {
+  font-size: 30px;
+  color: #8a2838;
+  margin-bottom: 22px;
+}
+
+.letter p {
+  line-height: 1.9;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.signature {
+  font-style: italic;
+  font-size: 20px;
+  color: #8a2838;
+  margin-top: 20px;
+}
+
+.back-button {
+  background: transparent;
+  border: 1px solid #f0d8ad;
+  color: white;
+  padding: 11px 23px;
+  border-radius: 25px;
+  margin-top: 25px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+/* NIEVE */
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 10;
+  animation: fall linear infinite;
+  text-shadow: 0 0 8px white;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(35px, 110vh, 0) rotate(360deg);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ESCENA 1: ÁRBOL -->
+
+<section id="scene1" class="scene active">
+
+  <div class="heading">
+    <h1>Una Navidad especial ✨</h1>
+    <p>Un pequeño detalle preparado para ti ♡</p>
+  </div>
+
+  <div class="tree-container">
+
+    <div class="star">⭐</div>
+
+    <!-- TU IMAGEN DEL ÁRBOL -->
+    <img src="arbol.png" class="tree-image"
+    alt="Árbol de Navidad">
+
+    <!-- LUCES ANIMADAS -->
+    <div class="lights" id="lights"></div>
+
+  </div>
+
+  <button class="main-button" onclick="showLetter()">
+    Tengo algo para ti 💌
+  </button>
+
+</section>
+
+
+<!-- ESCENA 2: CARTA -->
+
+<section id="scene2" class="scene">
+
+  <div class="letter">
+
+    <div class="decoration">🎀 ❄ 🎀</div>
+
+    <h2>¡Feliz Navidad!</h2>
+
+    <p>
+      Quería dedicarte este pequeño detalle
+      para desearte una Navidad muy bonita.
+    </p>
+
+    <p>
+      Espero que estos días estén llenos de
+      alegría, tranquilidad, sonrisas y momentos
+      que siempre quieras recordar.
+    </p>
+
+    <p>
+      Que nunca te falten motivos para sonreír
+      y personas que hagan tus días especiales.
+    </p>
+
+    <p class="signature">
+      Con mucho cariño ♡
+    </p>
+
+    <div class="decoration">🎄 ✨ 🎁</div>
+
+  </div>
+
+  <button class="back-button" onclick="showTree()">
+    ← Volver al arbolito
+  </button>
+
+</section>
+
+
+<script>
+
+// CAMBIAR DE ESCENA
+
+function showLetter() {
+  document.getElementById("scene1").classList.remove("active");
+  document.getElementById("scene2").classList.add("active");
+}
+
+function showTree() {
+  document.getElementById("scene2").classList.remove("active");
+  document.getElementById("scene1").classList.add("active");
+}
+
+
+// CREAR LUCES
+
+const lights = document.getElementById("lights");
+
+const colors = [
+  "#ffe28a",
+  "#ffffff",
+  "#ff5265",
+  "#75dfff",
+  "#ffd15c"
+];
+
+// Posiciones de las luces en porcentaje.
+// Puedes modificar estas coordenadas según tu imagen.
+
+const positions = [
+  [49,12],[44,18],[55,19],
+  [38,25],[48,27],[60,26],
+  [34,33],[43,35],[54,34],[65,35],
+  [29,43],[39,45],[49,42],[59,45],[70,43],
+  [24,54],[35,55],[46,53],[56,55],[67,54],[76,55],
+  [19,65],[30,66],[41,64],[52,66],[63,65],[74,66],[81,64],
+  [16,77],[28,77],[40,76],[51,78],[63,76],[75,78],[84,76]
+];
+
+positions.forEach((pos, i) => {
+  const bulb = document.createElement("span");
+  bulb.className = "bulb";
+
+  bulb.style.left = pos[0] + "%";
+  bulb.style.top = pos[1] + "%";
+
+  bulb.style.setProperty(
+    "--color",
+    colors[i % colors.length]
+  );
+
+  bulb.style.setProperty(
+    "--speed",
+    (0.7 + Math.random() * 1.8) + "s"
+  );
+
+  bulb.style.setProperty(
+    "--delay",
+    Math.random() * 2 + "s"
+  );
+
+  lights.appendChild(bulb);
+});
+
+
+// NIEVE
+
+for(let i = 0; i < 55; i++) {
+
+  const flake = document.createElement("div");
+
+  flake.className = "snow";
+  flake.textContent = "❄";
+
+  flake.style.left = Math.random() * 100 + "vw";
+  flake.style.fontSize = (8 + Math.random() * 15) + "px";
+  flake.style.animationDuration = (5 + Math.random() * 10) + "s";
+  flake.style.animationDelay = (-Math.random() * 12) + "s";
+
+  document.body.appendChild(flake);
+}
+
+</script>
+
+</body>
+</html>
